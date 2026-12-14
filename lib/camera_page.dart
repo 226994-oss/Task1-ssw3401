@@ -9,7 +9,9 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CameraPage extends StatefulWidget {
-  const CameraPage({super.key});
+  final bool showAppBar;
+
+  const CameraPage({super.key, this.showAppBar = true});
 
   @override
   State<CameraPage> createState() => _CameraPageState();
@@ -236,9 +238,11 @@ class _CameraPageState extends State<CameraPage> {
     final hasImage = _imagePath != null && File(_imagePath!).existsSync();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('GeoPhoto Tag'),
-      ),
+      appBar: widget.showAppBar
+          ? AppBar(
+              title: const Text('GeoPhoto Tag'),
+            )
+          : null,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
